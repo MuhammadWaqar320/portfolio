@@ -1,0 +1,72 @@
+/* Styles for the content sections (About, Experience, Projects, Skills, Contact).
+   Plain CSS on theme tokens only. Imported from the section components. */
+
+/* "Key contributions" collapsible: height animation (Radix exposes the measured height as a CSS var). */
+.contrib-content {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contrib-content[data-state='open'] {
+    animation: contrib-down 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .contrib-content[data-state='closed'] {
+    animation: contrib-up 0.22s ease-in;
+  }
+}
+@keyframes contrib-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-collapsible-content-height); opacity: 1; }
+}
+@keyframes contrib-up {
+  from { height: var(--radix-collapsible-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+/* Skill icon tile: stays white in dark AND light themes so official brand colours read correctly. */
+.skill-tile {
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+}
+.skill-chip:hover .skill-tile {
+  transform: rotate(-6deg) scale(1.08);
+}
+.skill-tile {
+  transition: transform 0.25s ease;
+}
+
+/* Faint accent glow behind the contact card. */
+.contact-glow {
+  background:
+    radial-gradient(60% 70% at 0% 0%, hsl(var(--primary) / 0.14), transparent 70%),
+    radial-gradient(50% 60% at 100% 100%, hsl(var(--secondary) / 0.08), transparent 70%);
+}
+
+/* ---- StackOrbit (components/sections/StackOrbit.tsx) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .stack-pulse {
+    stroke-dasharray: 7 93;
+    animation: stack-pulse 3.2s linear infinite;
+  }
+  .stack-glow {
+    animation: stack-glow 4.5s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  .stack-ping {
+    animation: stack-ping 3s ease-out infinite;
+  }
+}
+@keyframes stack-pulse {
+  from { stroke-dashoffset: 7; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  to { stroke-dashoffset: -93; opacity: 0; }
+}
+@keyframes stack-glow {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+@keyframes stack-ping {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.7); opacity: 0; }
+}

@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-heading: var(--app-font-heading);
+  --font-mono: var(--app-font-mono);
+  --font-display: var(--app-font-display);
+
+  --color-warm: hsl(var(--warm));
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* LIGHT theme: warm off-white paper, white cards, dark green-ink text, deeper readable green accent. */
+  --background: 40 28% 96%;
+  --foreground: 160 22% 10%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 160 22% 10%;
+  --card-border: 40 12% 86%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 160 22% 10%;
+  --popover-border: 40 12% 86%;
+
+  --primary: 152 40% 30%;
+  --primary-foreground: 40 30% 98%;
+  --primary-border: 152 40% 30%;
+
+  --secondary: 165 36% 34%;
+  --secondary-foreground: 40 30% 98%;
+  --secondary-border: 165 36% 34%;
+
+  --muted: 40 16% 92%;
+  --muted-foreground: 160 8% 36%;
+  --muted-border: 40 12% 86%;
+
+  --accent: 150 28% 90%;
+  --accent-foreground: 152 40% 18%;
+  --accent-border: 150 24% 80%;
+
+  --destructive: 0 72% 48%;
+  --destructive-foreground: 210 40% 98%;
+  --destructive-border: 0 72% 48%;
+
+  --border: 40 12% 85%;
+  --input: 40 12% 85%;
+  --ring: 152 40% 30%;
+
+  /* Olive gold: end stop of the name gradient (readable on cream) and avatar fill. */
+  --warm: 44 62% 36%;
+
+  /* Shadow tint, and the light tile behind technology logos (same in both themes). */
+  --shadow: 160 30% 18%;
+  --icon-tile: 0 0% 100%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-heading: 'Outfit', sans-serif;
+  --app-font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --app-font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  --radius: 0.75rem;
+  color-scheme: light;
+}
+
+/* DARK theme (the default). `.force-dark` re-applies it to a subtree (the Hero code window stays dark in light mode too). */
+.dark,
+.force-dark {
+  /* Dark charcoal with a faint blue-green tint, mint/sage accent, warm cream text. */
+  --background: 210 20% 7%;
+  --foreground: 40 30% 93%;
+
+  --card: 212 20% 10%;
+  --card-foreground: 40 30% 93%;
+  --card-border: 212 14% 17%;
+
+  --popover: 212 20% 9%;
+  --popover-foreground: 40 30% 93%;
+  --popover-border: 212 14% 18%;
+
+  --primary: 150 45% 72%;
+  --primary-foreground: 160 35% 9%;
+  --primary-border: 150 45% 72%;
+
+  --secondary: 165 38% 60%;
+  --secondary-foreground: 160 35% 9%;
+  --secondary-border: 165 38% 60%;
+
+  --muted: 212 16% 13%;
+  --muted-foreground: 210 10% 64%;
+  --muted-border: 212 14% 18%;
+
+  --accent: 152 20% 17%;
+  --accent-foreground: 150 45% 86%;
+  --accent-border: 152 20% 24%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+  --destructive-border: 0 84% 60%;
+
+  --border: 212 14% 18%;
+  --input: 212 14% 18%;
+  --ring: 150 45% 72%;
+
+  /* Soft yellow: end stop of the name gradient and string colour in the code window. */
+  --warm: 52 55% 80%;
+
+  --shadow: 0 0% 0%;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/30 selection:text-foreground;
+  }
+  /* Headings default to the sans heading font; add the font-display utility (serif) on hero name / section titles / big numbers. */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+  .font-display {
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+}
+
+.glass-panel {
+  @apply bg-card/60 backdrop-blur-md border border-border shadow-[0_4px_24px_-8px_hsl(var(--shadow)/0.35)];
+}
+
+/* Cream -> mint -> soft yellow. Intended for the italic serif surname; the padding stops italic overhang being clipped. */
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(100deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 55%, hsl(var(--warm)) 100%);
+  padding-right: 0.1em;
+  margin-right: -0.1em;
+}
+
+.glow-effect {
+  position: relative;
+}
+.glow-effect::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--secondary)), transparent);
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.glow-effect:hover::before {
+  opacity: 0.5;
+}
+
+/* Shared editorial card: hairline border, soft surface, mint border glow on hover. */
+.bento-card {
+  @apply relative rounded-3xl border border-border bg-card/70 backdrop-blur-sm;
+  box-shadow: 0 1px 2px hsl(var(--shadow) / 0.05);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, translate 0.3s ease;
+}
+.bento-card:hover {
+  border-color: hsl(var(--primary) / 0.35);
+  box-shadow: 0 0 40px -18px hsl(var(--primary) / 0.45), inset 0 0 40px -28px hsl(var(--primary) / 0.5);
+}
+
+/* ---- Animated section backgrounds (SectionBackground.tsx) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .bg-spin-slow { animation: bg-spin 45s linear infinite; }
+  .bg-spin-slow-reverse { animation: bg-spin 60s linear infinite reverse; }
+  .bg-grid-scroll { animation: bg-grid-scroll 10s linear infinite; }
+  .bg-beam { animation: bg-beam-sweep 12s ease-in-out infinite; }
+  .bg-dots-wave { animation: bg-dots-wave 7s ease-in-out infinite; }
+  .bg-ripple { animation: bg-ripple 8s ease-out infinite; }
+}
+
+@keyframes bg-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes bg-grid-scroll {
+  to { background-position: 56px 56px, 56px 56px; }
+}
+@keyframes bg-beam-sweep {
+  0%   { transform: translateX(0) rotate(22deg); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateX(650%) rotate(22deg); opacity: 0; }
+}
+@keyframes bg-dots-wave {
+  0%, 100% { opacity: 0.25; background-position: 0 0; }
+  50%      { opacity: 0.85; background-position: 15px 15px; }
+}
+@keyframes bg-ripple {
+  0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+
+/* ---- Hero ambient band + blinking cursor + tech marquee ---- */
+.cursor-block {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  background: hsl(var(--primary));
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Static fallback (reduced motion): rows scroll horizontally by hand and the duplicate track is hidden. */
+.marquee { overflow-x: auto; scrollbar-width: none; }
+.marquee::-webkit-scrollbar { display: none; }
+.marquee-dup { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee { overflow: hidden; }
+  .marquee-dup { display: flex; }
+  .marquee-track { animation: marquee-left 55s linear infinite; }
+  .marquee-track-reverse { animation: marquee-right 65s linear infinite; }
+  .marquee:hover .marquee-track,
+  .marquee:hover .marquee-track-reverse,
+  .marquee:focus-within .marquee-track,
+  .marquee:focus-within .marquee-track-reverse { animation-play-state: paused; }
+
+  .cursor-block { animation: cursor-blink 1.05s steps(1) infinite; }
+  .bg-band-drift { animation: bg-band-drift 22s ease-in-out infinite alternate; }
+  .bg-band-drift-slow { animation: bg-band-drift 34s ease-in-out infinite alternate-reverse; }
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes bg-band-drift {
+  from { transform: translateX(-12%); opacity: 0.55; }
+  to { transform: translateX(12%); opacity: 1; }
+}
+
+/* ---- Page bands (Portfolio.tsx): soft saw-tooth horizontal bands down the whole page ----
+   Every ~574px a hard edge resets a faint green wash that fades out downward; every second tooth is stronger. */
+.page-bands {
+  background-image:
+    linear-gradient(180deg, hsl(var(--primary) / 0.07), hsl(var(--primary) / 0.015) 85%, transparent),
+    linear-gradient(180deg, hsl(var(--primary) / 0.04), hsl(var(--primary) / 0.008) 85%, transparent);
+  background-size: 100% 1148px, 100% 1148px;
+  background-position: 0 300px, 0 874px;
+  background-repeat: repeat-y;
+}
+
+/* Faint film grain over the page (SVG turbulence), theme-aware via mix of foreground. */
+.page-noise {
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark .page-noise { opacity: 0.05; }
+
+/* Soft green glow near the top of every section (SectionBackground). */
+.section-glow {
+  background: radial-gradient(ellipse 55% 100% at 50% 0%, hsl(var(--primary) / 0.12), transparent 70%);
+}
+
+/* Command palette list: slim token-coloured scrollbar. */
+.palette-scroll { scrollbar-width: thin; scrollbar-color: hsl(var(--muted-foreground) / 0.45) hsl(var(--muted) / 0.6); }
+.palette-scroll::-webkit-scrollbar { width: 12px; }
+.palette-scroll::-webkit-scrollbar-track { background: hsl(var(--muted) / 0.6); }
+.palette-scroll::-webkit-scrollbar-thumb { background: hsl(var(--muted-foreground) / 0.45); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }

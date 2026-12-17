@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // Apply the saved theme before first paint (next-themes cannot run its own script under React 19 client rendering).
+      try {
+        var t = localStorage.getItem('portfolio-theme');
+        var root = document.documentElement;
+        root.classList.toggle('dark', t !== 'light');
+        root.style.colorScheme = t === 'light' ? 'light' : 'dark';
+      } catch (e) {}
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Waqar | Full-Stack Engineer</title>
+    <meta
+      name="description"
+      content="Muhammad Waqar is a Full-Stack Engineer with 5+ years of experience building scalable web and mobile applications with React.js, Angular, Next.js, React Native, Node.js and NestJS, plus GenAI-powered apps."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0e1115" />
+    <meta name="author" content="Muhammad Waqar" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Muhammad Waqar" />
+    <meta property="og:title" content="Muhammad Waqar | Full-Stack Engineer" />
+    <meta
+      property="og:description"
+      content="Full-Stack Engineer with 5+ years of experience building scalable web and mobile applications and GenAI-powered apps."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Muhammad Waqar | Full-Stack Engineer" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Engineer with 5+ years of experience building scalable web and mobile applications and GenAI-powered apps."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This portfolio needs JavaScript. You can reach Muhammad Waqar at m.waqar.c320@gmail.com.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

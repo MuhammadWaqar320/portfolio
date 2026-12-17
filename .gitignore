@@ -1,0 +1,13 @@
+node_modules
+dist
+build
+*.local
+.env
+.env.*
+.DS_Store
+*.log
+.vite
+
+# Local tooling and files that must not be published
+.claude/
+src/assets/thrift.jpeg
