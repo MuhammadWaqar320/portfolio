@@ -46,11 +46,12 @@ const formSchema = z.object({
 type ContactValues = z.infer<typeof formSchema>;
 
 /**
- * Where messages are posted. Set VITE_CONTACT_ENDPOINT to a form backend that accepts JSON,
- * e.g. https://formspree.io/f/<your-form-id>. Without it the form falls back to opening
- * the visitor's email app with the message pre-filled (see sendMessage).
+ * Where messages are posted: a Formspree form (a public endpoint, not a secret; it ships in the
+ * browser bundle either way). VITE_CONTACT_ENDPOINT overrides it, e.g. to point at another form.
+ * Vite bakes env vars in at build time, so changing the variable on the host needs a fresh build.
  */
-const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
+const DEFAULT_CONTACT_ENDPOINT = 'https://formspree.io/f/xaejbzyr';
+const CONTACT_ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) || DEFAULT_CONTACT_ENDPOINT;
 
 async function sendMessage(values: ContactValues, to: string): Promise<'sent' | 'mailto'> {
   if (CONTACT_ENDPOINT) {
