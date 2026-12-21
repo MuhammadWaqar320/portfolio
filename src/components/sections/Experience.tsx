@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Briefcase } from 'lucide-react';
 import { motion, useReducedMotion, useScroll } from 'framer-motion';
 import SectionBackground from '@/components/SectionBackground';
@@ -6,6 +6,9 @@ import SectionHeading from '@/components/SectionHeading';
 import TechChip from '@/components/TechChip';
 import { experiences, type Experience as ExperienceEntry } from '@/data/experience';
 import { cn } from '@/lib/utils';
+
+/** On phones, roles with more technologies than this collapse to the first few. */
+const COLLAPSED_COUNT = 8;
 
 export default function Experience() {
   const reduceMotion = useReducedMotion();
@@ -38,6 +41,9 @@ export default function Experience() {
 
 function TimelineEntry({ experience, current }: { experience: ExperienceEntry; current: boolean }) {
   const reduceMotion = useReducedMotion();
+  const [expanded, setExpanded] = useState(false);
+  const collapsible = experience.technologies.length > COLLAPSED_COUNT;
+  const hiddenCount = experience.technologies.length - COLLAPSED_COUNT;
 
   return (
     <motion.li
@@ -84,10 +90,29 @@ function TimelineEntry({ experience, current }: { experience: ExperienceEntry; c
           ))}
         </ul>
 
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {experience.technologies.map((tech) => (
-            <TechChip key={tech} name={tech} />
+        {/* All chips render on md+. On phones a long list collapses to the first few, with a toggle for the rest (CSS-only hide, so desktop is untouched). */}
+        <ul id={`tech-${experience.id}`} className="mt-6 flex flex-wrap gap-2 max-md:gap-1.5">
+          {experience.technologies.map((tech, i) => (
+            <TechChip
+              key={tech}
+              name={tech}
+              denseOnMobile
+              className={collapsible && !expanded && i >= COLLAPSED_COUNT ? 'max-md:hidden' : undefined}
+            />
           ))}
+          {collapsible && (
+            <li className="md:hidden">
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                aria-expanded={expanded}
+                aria-controls={`tech-${experience.id}`}
+                className="inline-flex min-h-8 items-center rounded-full border border-dashed border-primary/50 px-3 font-mono text-[11px] text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {expanded ? 'Show less' : `+${hiddenCount} more`}
+              </button>
+            </li>
+          )}
         </ul>
       </div>
     </motion.li>

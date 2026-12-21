@@ -4,15 +4,23 @@ import {
   ArrowRight,
   Award,
   BadgeCheck,
+  Bot,
+  Cloud,
   Compass,
+  Gauge,
   GraduationCap,
   Languages,
   Layers,
   MessageCircle,
+  MonitorSmartphone,
+  Network,
   Puzzle,
   RefreshCw,
+  Server,
+  ShieldCheck,
   User,
   Users,
+  type LucideIcon,
 } from 'lucide-react';
 import SectionBackground from '@/components/SectionBackground';
 import SectionHeading from '@/components/SectionHeading';
@@ -34,6 +42,18 @@ const TRAITS = [
   { icon: RefreshCw, label: 'Adaptability', color: 'text-[#F472B6]' },
   { icon: GraduationCap, label: 'Continuous Learning', color: 'text-[#FB923C]' },
 ];
+
+// One icon + accent colour per focus area, keyed by the label in FOCUS_AREAS. Unknown labels fall back to a neutral layers icon.
+const FOCUS_ICONS: Record<string, { icon: LucideIcon; color: string }> = {
+  'Scalable web & mobile apps': { icon: MonitorSmartphone, color: '#38BDF8' },
+  'Architecture & performance': { icon: Gauge, color: '#F59E0B' },
+  'System design': { icon: Network, color: '#A78BFA' },
+  'GenAI & AI agents': { icon: Bot, color: '#F472B6' },
+  'REST APIs with Node.js & NestJS': { icon: Server, color: '#25D366' },
+  'AWS & Firebase cloud': { icon: Cloud, color: '#FB923C' },
+  'Testing & CI/CD': { icon: ShieldCheck, color: '#3B82F6' },
+};
+const FOCUS_FALLBACK = { icon: Layers, color: '#94A3B8' };
 
 export default function About() {
   const reveal = useReveal();
@@ -138,14 +158,24 @@ export default function About() {
           <motion.div {...reveal({ delay: 0.15 })} className="bento-card p-8 lg:col-span-4">
             <CardLabel iconClass="text-[#F472B6]" icon={<Layers className="h-3.5 w-3.5" />}>What I focus on</CardLabel>
             <ul className="mt-6 flex flex-wrap gap-2.5">
-              {FOCUS_AREAS.map((label) => (
-                <li
-                  key={label}
-                  className="rounded-full border border-border bg-background/50 px-4 py-2 font-mono text-sm text-foreground/90 transition-colors hover:border-primary/40"
-                >
-                  {label}
-                </li>
-              ))}
+              {FOCUS_AREAS.map((label) => {
+                const { icon: Icon, color } = FOCUS_ICONS[label] ?? FOCUS_FALLBACK;
+                return (
+                  <li
+                    key={label}
+                    className="flex items-center gap-2 rounded-full border border-border bg-background/50 py-1.5 pl-1.5 pr-3.5 font-mono text-[13px] text-foreground/90 transition-colors hover:border-primary/40 sm:gap-2.5 sm:pr-4 sm:text-sm"
+                  >
+                    <span
+                      aria-hidden
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
+                      style={{ color, backgroundColor: `${color}26` }}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    {label}
+                  </li>
+                );
+              })}
             </ul>
           </motion.div>
 

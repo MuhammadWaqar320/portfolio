@@ -88,7 +88,12 @@ export default function StatFan({ stats }: StatFanProps) {
   };
 
   return (
-    <ul
+    // The list owns the scroll trigger and the cards inherit its variant, so all four animate together. A trigger per card made the second row of the phone's 2x2 grid wait until it was scrolled into view.
+    <motion.ul
+      initial={reduceMotion ? false : 'hidden'}
+      whileInView="show"
+      animate={reduceMotion ? 'show' : undefined}
+      viewport={{ once: true, margin: '-100px' }}
       className={cn(
         'mx-auto w-full max-w-[720px] list-none p-0',
         'grid grid-cols-2 gap-3 sm:flex sm:items-start sm:justify-center sm:gap-0 sm:pt-6 sm:pb-10',
@@ -103,10 +108,6 @@ export default function StatFan({ stats }: StatFanProps) {
             key={stat.label}
             custom={index}
             variants={variants}
-            initial={reduceMotion ? false : 'hidden'}
-            whileInView="show"
-            animate={reduceMotion ? 'show' : undefined}
-            viewport={{ once: true, margin: '-100px' }}
             whileHover={{
               rotate: 0,
               scale: 1.07,
@@ -142,7 +143,7 @@ export default function StatFan({ stats }: StatFanProps) {
         );
       })}
       <Ghost spec={GHOSTS[1]} reduceMotion={!!reduceMotion} />
-    </ul>
+    </motion.ul>
   );
 }
 
