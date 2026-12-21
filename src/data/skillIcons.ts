@@ -2,6 +2,7 @@ import type { IconType } from 'react-icons';
 import type { LucideIcon } from 'lucide-react';
 import {
   ArrowLeftRight,
+  BarChart3,
   Blocks,
   Bot,
   Brain,
@@ -45,6 +46,7 @@ import {
   SiGit,
   SiGithub,
   SiGraphql,
+  SiGraylog,
   SiHtml5,
   SiJavascript,
   SiJest,
@@ -70,6 +72,7 @@ import {
   SiSass,
   SiSequelize,
   SiSocketdotio,
+  SiSonarqubecloud,
   SiSourcetree,
   SiStyledcomponents,
   SiSwagger,
@@ -99,6 +102,7 @@ export const ICON_MAP: Record<string, IconType> = {
   SiGit,
   SiGithub,
   SiGraphql,
+  SiGraylog,
   SiHtml5,
   SiJavascript,
   SiJest,
@@ -124,6 +128,7 @@ export const ICON_MAP: Record<string, IconType> = {
   SiSass,
   SiSequelize,
   SiSocketdotio,
+  SiSonarqubecloud,
   SiSourcetree,
   SiStyledcomponents,
   SiSwagger,
@@ -140,6 +145,7 @@ export const ICON_MAP: Record<string, IconType> = {
  */
 export const LUCIDE_ICON_MAP: Record<string, LucideIcon> = {
   ApiIcon: ArrowLeftRight,
+  BarChart3,
   Blocks,
   Bot,
   Brain,
@@ -187,6 +193,7 @@ export const ICON_COLORS: Record<string, string> = {
   SiGit: '#F03C2E',
   SiGithub: '#FFFFFF', // official #181717
   SiGraphql: '#E10098',
+  SiGraylog: '#FF3633',
   SiHtml5: '#E34F26',
   SiJavascript: '#F7DF1E',
   SiJest: '#C21325',
@@ -212,6 +219,7 @@ export const ICON_COLORS: Record<string, string> = {
   SiSass: '#CC6699',
   SiSequelize: '#52B0E7',
   SiSocketdotio: '#FFFFFF', // official #010101
+  SiSonarqubecloud: '#126ED3',
   SiSourcetree: '#0052CC',
   SiStyledcomponents: '#DB7093',
   SiSwagger: '#85EA2D',
@@ -232,6 +240,7 @@ export const ICON_COLORS_OFFICIAL: Record<string, string> = {
   SiCursor: '#000000',
   SiExpress: '#0A0A0A',
   SiGithub: '#181717',
+  SiLangchain: '#1C3C3C',
   SiNetlify: '#000000',
   SiNextdotjs: '#000000',
   SiPrisma: '#2D3748',

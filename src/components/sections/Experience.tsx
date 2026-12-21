@@ -3,6 +3,7 @@ import { Briefcase } from 'lucide-react';
 import { motion, useReducedMotion, useScroll } from 'framer-motion';
 import SectionBackground from '@/components/SectionBackground';
 import SectionHeading from '@/components/SectionHeading';
+import TechChip from '@/components/TechChip';
 import { experiences, type Experience as ExperienceEntry } from '@/data/experience';
 import { cn } from '@/lib/utils';
 
@@ -85,12 +86,7 @@ function TimelineEntry({ experience, current }: { experience: ExperienceEntry; c
 
         <ul className="mt-6 flex flex-wrap gap-2">
           {experience.technologies.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-full border border-border bg-background/50 px-3 py-1 font-mono text-xs text-muted-foreground"
-            >
-              {tech}
-            </li>
+            <TechChip key={tech} name={tech} />
           ))}
         </ul>
       </div>

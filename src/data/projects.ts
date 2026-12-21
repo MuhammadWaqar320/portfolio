@@ -126,7 +126,7 @@ export const projects: Project[] = [
     subtitle: 'Novel-reading application · Fusion Startup Engineering Studio',
     category: 'Mobile · Reading',
     description:
-      'Resurgence Novel is a sophisticated mobile application designed to provide users with a seamless platform for reading an extensive collection of books. The app offers a vast library with a diverse selection of literary works to cater to various interests and preferences. Users can conveniently manage their book collection and personal account settings. Moreover, the application is equipped with a robust admin dashboard, developed using the powerful React.js framework.',
+      'Resurgence Novel is a sophisticated mobile application designed to provide users with a seamless platform for reading an extensive collection of books. The app offers a vast library with a diverse selection of literary works to cater to various interests and preferences. Users can conveniently manage their book collection and personal account settings. Moreover, the application is equipped with a robust admin dashboard, developed using the powerful React.js framework. The app is no longer available on Google Play.',
     cover: 'mobile',
     image: resurgenceImage,
     imageFit: 'contain',
@@ -136,6 +136,5 @@ export const projects: Project[] = [
       'Collaborated with UK-based product and engineering teams in an Agile environment',
     ],
     tags: ['React.js', 'React Native', 'TypeScript', 'Jest', 'Firebase', 'SonarCloud', 'Bitbucket'],
-    liveUrl: 'https://play.google.com/store/apps/details?id=com.resurgencenovels&hl=en_US',
   },
 ];

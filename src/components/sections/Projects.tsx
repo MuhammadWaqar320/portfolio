@@ -2,36 +2,20 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
-  Building2,
   Check,
   Eye,
   Github,
   Globe,
-  LayoutGrid,
-  Smartphone,
-  Sparkles,
-  type LucideIcon,
 } from 'lucide-react';
 import { useState } from 'react';
 import ProjectCover from '@/components/ProjectCover';
 import SectionBackground from '@/components/SectionBackground';
 import SectionHeading from '@/components/SectionHeading';
+import TechChip from '@/components/TechChip';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { projects, type Project, type ProjectFilter } from '@/data/projects';
+import { projects, type Project } from '@/data/projects';
 import { cn } from '@/lib/utils';
 import '@/styles/sections.css';
-
-type FilterKey = 'all' | ProjectFilter;
-
-// `chip: false` keeps the category badge on cards but hides its filter chip.
-const FILTERS: { key: FilterKey; label: string; badge?: string; icon?: LucideIcon; chip?: boolean }[] = [
-  { key: 'all', label: 'All' },
-  { key: 'web', label: 'Web Apps', badge: 'Web App', icon: Globe },
-  { key: 'enterprise', label: 'Enterprise', badge: 'Enterprise', icon: Building2, chip: false },
-  { key: 'ai', label: 'AI / GenAI', badge: 'AI / GenAI', icon: Sparkles, chip: false },
-  { key: 'mobile', label: 'Mobile', badge: 'Mobile', icon: Smartphone },
-  { key: 'others', label: 'Others', badge: 'Others', icon: LayoutGrid, chip: false },
-];
 
 /** All public repositories, opened by "View More Projects". */
 const REPOS_URL = 'https://github.com/MuhammadWaqar320?tab=repositories';
@@ -41,7 +25,6 @@ const chipBase =
 
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
-
 
   return (
     <section id="projects" className="relative isolate py-10 md:py-14">
@@ -83,9 +66,6 @@ export default function Projects() {
 }
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const meta = FILTERS.find((f) => f.key === project.filter);
-  const BadgeIcon = meta?.icon;
-
   return (
     <motion.article
       layout
@@ -95,13 +75,9 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="bento-card group flex flex-col overflow-hidden hover:-translate-y-1.5"
     >
-      {/* Cover art with category badge and live-site shortcut */}
+      {/* Cover art with live-site shortcut */}
       <div className="relative h-48 shrink-0 overflow-hidden sm:h-52">
         <ProjectCover kind={project.cover} gradient={project.imageColor} image={project.image} imageFit={project.imageFit} alt={`${project.title} screenshot`} />
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-lg bg-background/80 px-3 py-1.5 text-xs font-semibold text-foreground backdrop-blur-sm">
-          {BadgeIcon && <BadgeIcon aria-hidden className="h-3.5 w-3.5 text-primary" />}
-          {meta?.badge}
-        </span>
         {project.liveUrl && (
           <a
             href={project.liveUrl}
@@ -122,12 +98,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 
         <ul className="mb-5 mt-4 flex flex-wrap gap-2">
           {project.tags.slice(0, 3).map((tag) => (
-            <li
-              key={tag}
-              className="rounded-md border border-border bg-background/50 px-2.5 py-1 text-xs text-muted-foreground"
-            >
-              {tag}
-            </li>
+            <TechChip key={tag} name={tag} compact />
           ))}
           {project.tags.length > 3 && (
             <li className="rounded-md px-1.5 py-1 text-xs text-muted-foreground/70">+{project.tags.length - 3}</li>
@@ -207,12 +178,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
 
               <ul className="mt-7 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="rounded-full border border-border bg-background/50 px-3.5 py-1.5 font-mono text-xs text-muted-foreground"
-                  >
-                    {tag}
-                  </li>
+                  <TechChip key={tag} name={tag} />
                 ))}
               </ul>
 
